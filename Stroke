@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stroke Risk Checker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white p-6 rounded-2xl shadow-xl w-full max-w-md">
+  <h1 class="text-2xl font-bold mb-4 text-center">🧠 Stroke Risk Checker</h1>
+
+  <div class="space-y-3">
+    <label class="block">Age:
+      <input id="age" type="number" class="w-full border p-2 rounded" />
+    </label>
+
+    <label class="block">Do you smoke?
+      <select id="smoke" class="w-full border p-2 rounded">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+      </select>
+    </label>
+
+    <label class="block">High Blood Pressure?
+      <select id="bp" class="w-full border p-2 rounded">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+      </select>
+    </label>
+
+    <label class="block">Diabetes?
+      <select id="diabetes" class="w-full border p-2 rounded">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+      </select>
+    </label>
+
+    <button onclick="checkRisk()" class="w-full bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600">Check Risk</button>
+  </div>
+
+  <div id="result" class="mt-4 text-center font-semibold"></div>
+
+  <div class="mt-6">
+    <h2 class="font-bold">⚠️ Warning Signs (FAST)</h2>
+    <ul class="list-disc pl-5 text-sm">
+      <li>Face drooping</li>
+      <li>Arm weakness</li>
+      <li>Speech difficulty</li>
+      <li>Time to call emergency</li>
+    </ul>
+
+    <h2 class="font-bold mt-4">💡 Prevention Tips</h2>
+    <ul class="list-disc pl-5 text-sm">
+      <li>Exercise regularly</li>
+      <li>Eat healthy (low salt, low fat)</li>
+      <li>Stop smoking</li>
+      <li>Control blood pressure & sugar</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+function checkRisk() {
+  let age = document.getElementById('age').value;
+  let smoke = document.getElementById('smoke').value;
+  let bp = document.getElementById('bp').value;
+  let diabetes = document.getElementById('diabetes').value;
+
+  let score = 0;
+
+  if (age > 50) score++;
+  if (smoke == 1) score++;
+  if (bp == 1) score++;
+  if (diabetes == 1) score++;
+
+  let resultText = "";
+
+  if (score <= 1) {
+    resultText = "🟢 Low Risk – Maintain healthy lifestyle";
+  } else if (score <= 2) {
+    resultText = "🟡 Moderate Risk – Improve habits";
+  } else {
+    resultText = "🔴 High Risk – Seek medical advice";
+  }
+
+  document.getElementById('result').innerText = resultText;
+}
+</script>
+
+</body>
+</html>
